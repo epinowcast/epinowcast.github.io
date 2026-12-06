@@ -1,0 +1,26 @@
+---
+title: "Research"
+description: "Papers, guides and analyses that use the epinowcast packages or come out of the community."
+page-layout: full
+toc: false
+comments: false
+listing:
+  id: research
+  contents: [research.yml, packages.yml]
+  template: _templates/research.ejs
+  sort: false
+  sort-ui: false
+  filter-ui: false
+include-after-body: _includes/filter.html
+---
+
+Filter by package to see where each of our [packages](packages.qmd) has been used.
+
+::: {#research}
+:::
+
+## Add your work {#add}
+
+Used one of the packages in a paper, report or analysis?
+[Tell us about it](https://github.com/epinowcast/epinowcast.github.io/issues/new?template=add-research.yml) or open a pull request adding it to [`research.yml`](https://github.com/epinowcast/epinowcast.github.io/blob/main/research.yml).
+It helps others find worked examples and helps us see how the tools are used.

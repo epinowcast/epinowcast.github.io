@@ -1,0 +1,75 @@
+<%
+// Renders research.yml as filterable cards. The listing also reads
+// packages.yml so package names link to their documentation.
+const types = ["paper", "preprint", "guide", "analysis"];
+
+const packages = items.filter((item) => item.category !== undefined);
+const research = items.filter((item) => item.type !== undefined);
+const byTitle = new Map(packages.map((pkg) => [pkg.title, pkg]));
+
+for (const work of research) {
+  if (!types.includes(work.type)) {
+    throw new Error(`"${work.title}" in research.yml has type "${work.type}"; expected one of: ${types.join(", ")}`);
+  }
+  for (const used of work.packages ?? []) {
+    if (!byTitle.has(used)) {
+      throw new Error(`"${work.title}" in research.yml uses "${used}", which is not in packages.yml`);
+    }
+  }
+}
+
+research.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+const usedPackages = packages.filter((pkg) =>
+  research.some((work) => (work.packages ?? []).includes(pkg.title)));
+const usedTypes = types.filter((type) => research.some((work) => work.type === type));
+const capitalise = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+%>
+
+```{=html}
+<div class="filter-wrap" data-filter-noun="output">
+<div class="filter-controls">
+  <input type="search" class="filter-search" placeholder="Search research" aria-label="Search research">
+  <div class="filter-buttons" role="group" aria-label="Filter by type" data-filter-key="type">
+    <button type="button" class="filter-btn is-active" data-value="all">All types</button>
+<% for (const type of usedTypes) { %>
+    <button type="button" class="filter-btn" data-value="<%- type %>"><%- capitalise(type) %></button>
+<% } %>
+  </div>
+  <div class="filter-buttons" role="group" aria-label="Filter by package" data-filter-key="packages" data-filter-param="package">
+    <button type="button" class="filter-btn is-active" data-value="all">Any package</button>
+<% for (const pkg of usedPackages) { %>
+    <button type="button" class="filter-btn" data-value="<%- pkg.title %>"><%- pkg.title %></button>
+<% } %>
+  </div>
+</div>
+<p class="filter-count" role="status" aria-live="polite"></p>
+
+<div class="showcase-grid">
+<% for (const work of research) { %>
+  <article class="showcase-card" data-type="<%- work.type %>" data-packages="<%- (work.packages ?? []).join(" ") %>">
+    <div class="showcase-tags">
+      <span class="tag tag-<%- work.type %>"><%- capitalise(work.type) %></span>
+      <span class="showcase-year"><%- work.year %><%- work.venue ? ` · ${work.venue}` : "" %></span>
+    </div>
+    <h3 class="showcase-title"><a href="<%- work.path %>"><%- work.title %></a></h3>
+    <p class="showcase-authors"><%- work.authors %></p>
+    <p class="showcase-description"><%- work.description %></p>
+<% if ((work.packages ?? []).length > 0) { %>
+    <p class="showcase-meta">Uses
+<%= work.packages.map((title) => `<a href="packages.html#pkg-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${title}</a>`).join(", ") %>.</p>
+<% } %>
+    <p class="showcase-links">
+      <a href="<%- work.path %>">Read</a>
+<% if (work.code) { %>
+      · <a href="<%- work.code %>">Code</a>
+<% } %>
+<% if (work.post) { %>
+      · <a href="<%- work.post.replace(/\.qmd$/, ".html") %>">Blog post</a>
+<% } %>
+    </p>
+  </article>
+<% } %>
+</div>
+<p class="filter-empty" hidden>Nothing matches those filters.</p>
+</div>
+```

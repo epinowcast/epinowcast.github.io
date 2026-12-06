@@ -1,0 +1,47 @@
+name: Add research
+description: Add a paper, guide or analysis to the research page.
+title: "Add research: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing your work.
+        You can also open a pull request adding it to `research.yml` directly.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: A DOI link where there is one.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: [paper, preprint, guide, analysis]
+    validations:
+      required: true
+  - type: input
+    id: packages
+    attributes:
+      label: Packages used
+      placeholder: epinowcast, scoringutils
+  - type: input
+    id: code
+    attributes:
+      label: Code
+      description: Link to the code, if public.
+  - type: textarea
+    id: description
+    attributes:
+      label: Summary
+      description: One or two sentences on what it shows.
+    validations:
+      required: true
