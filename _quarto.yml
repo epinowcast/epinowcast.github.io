@@ -21,12 +21,16 @@ website:
     left:
       - text: "Software"
         menu:
-          - text: Our R universe
+          - text: Packages
+            href: packages.qmd
+          - text: Research
+            href: research.qmd
+          - text: Our R-universe
             href: "https://epinowcast.r-universe.dev/packages"
           - text: "{epinowcast}"
             href:  "https://package.epinowcast.org"
-          - text: "{hashprng}"
-            href:  "https://hashprng.epinowcast.org/dev/"
+          - text: EpiAware (Julia)
+            href: "https://epiaware.org"
       - text: "Community"
         menu:
         - text: Seminars
