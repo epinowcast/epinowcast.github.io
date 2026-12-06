@@ -25,7 +25,7 @@ website:
             href: packages.qmd
           - text: Research
             href: research.qmd
-          - text: Our R-universe
+          - text: Our R universe
             href: "https://epinowcast.r-universe.dev/packages"
           - text: "{epinowcast}"
             href:  "https://package.epinowcast.org"

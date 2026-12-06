@@ -1,6 +1,6 @@
 <%
-// Renders research.yml as filterable cards. The listing also reads
-// packages.yml so package names link to their documentation.
+// The listing reads both YAML files. Only packages have a category and only
+// research has a type, which is how items are split.
 const types = ["paper", "preprint", "guide", "analysis"];
 
 const packages = items.filter((item) => item.category !== undefined);
@@ -23,6 +23,7 @@ const usedPackages = packages.filter((pkg) =>
   research.some((work) => (work.packages ?? []).includes(pkg.title)));
 const usedTypes = types.filter((type) => research.some((work) => work.type === type));
 const capitalise = (word) => word.charAt(0).toUpperCase() + word.slice(1);
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 %>
 
 ```{=html}
@@ -56,7 +57,7 @@ const capitalise = (word) => word.charAt(0).toUpperCase() + word.slice(1);
     <p class="showcase-description"><%- work.description %></p>
 <% if ((work.packages ?? []).length > 0) { %>
     <p class="showcase-meta">Uses
-<%= work.packages.map((title) => `<a href="packages.html#pkg-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${title}</a>`).join(", ") %>.</p>
+<%= work.packages.map((title) => `<a href="packages.html#pkg-${slug(title)}">${title}</a>`).join(", ") %>.</p>
 <% } %>
     <p class="showcase-links">
       <a href="<%- work.path %>">Read</a>

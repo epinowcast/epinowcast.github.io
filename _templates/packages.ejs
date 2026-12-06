@@ -1,6 +1,6 @@
 <%
-// Renders packages.yml as filterable cards. The listing also reads
-// research.yml so each package can link to the work that uses it.
+// The listing reads both YAML files. Only packages have a category and only
+// research has a type, which is how items are split.
 const categories = ["Nowcasting", "Delays", "Transmission", "Evaluation", "Data", "Infrastructure"];
 const statuses = ["experimental", "maturing", "stable"];
 

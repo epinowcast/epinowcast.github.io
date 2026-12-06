@@ -5,7 +5,9 @@
 # repo:        GitHub owner/name
 # description: one or two sentences on what it does
 # category:    one of the categories in _templates/packages.ejs
-# status:      experimental, maturing or stable (see packages.qmd)
+# status:      experimental (no CRAN or GitHub release), maturing
+#              (released, below 1.0)
+#              or stable (1.0 or later)
 # cran:        true when the package installs from CRAN
 # universe:    R-universe it installs from when not on CRAN, e.g.
 #              epinowcast. Without either, install is from GitHub.
@@ -54,7 +56,7 @@
   repo: epiforecasts/cfrnow
   description: Real-time case fatality ratio from a line list using a Bayesian mixture-cure survival model, fitted as an epidist model type.
   category: Delays
-  status: experimental
+  status: maturing
   cran: false
   universe: epiforecasts
   builds-on: [epidist, primarycensored]
@@ -116,6 +118,6 @@
   repo: epinowcast/hashprng
   description: Hash-based pseudo-random number generation, so matched simulations draw the same numbers for the same events.
   category: Infrastructure
-  status: experimental
+  status: maturing
   cran: false
   universe: epinowcast

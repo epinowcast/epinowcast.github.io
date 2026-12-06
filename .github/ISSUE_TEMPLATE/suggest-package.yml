@@ -32,6 +32,7 @@ body:
     attributes:
       label: Builds on
       description: Packages on the page that it extends or depends on, if any.
+  # Keep these options in step with `statuses` in _templates/packages.ejs.
   - type: dropdown
     id: status
     attributes:

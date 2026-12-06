@@ -19,9 +19,9 @@ Package names link to their documentation and the icon beside each links to its 
 Each card shows how to install the package, from CRAN where it is there and otherwise from an R-universe or GitHub.
 
 Status says where a package is in its development, not how good it is.
-[experimental]{.status-pill .status-experimental} works but the interface may change.
-[maturing]{.status-pill .status-maturing} is in use and the interface is settling.
-[stable]{.status-pill .status-stable} has an interface we commit to keeping.
+[experimental]{.status-pill .status-experimental} works but has no release on CRAN or GitHub yet, so the interface may change.
+[maturing]{.status-pill .status-maturing} has a release below version 1.0 and the interface is settling.
+[stable]{.status-pill .status-stable} has reached version 1.0 or later.
 
 ::: {#packages}
 :::
