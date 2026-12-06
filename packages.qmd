@@ -1,0 +1,40 @@
+---
+title: "Packages"
+description: "R packages for real-time analysis of infectious disease data, developed in and alongside the epinowcast community."
+page-layout: full
+toc: false
+comments: false
+listing:
+  id: packages
+  contents: [packages.yml, research.yml]
+  template: _templates/packages.ejs
+  sort: false
+  sort-ui: false
+  filter-ui: false
+include-after-body: _includes/filter.html
+---
+
+Each package does one job, and many build on each other.
+Package names link to their documentation and the icon beside each links to its source.
+Each card shows how to install the package, from CRAN where it is there and otherwise from an R-universe or GitHub.
+
+Status says where a package is in its development, not how good it is.
+[experimental]{.status-pill .status-experimental} works but has no release on CRAN or GitHub yet, so the interface may change.
+[maturing]{.status-pill .status-maturing} has a release below version 1.0 and the interface is settling.
+[stable]{.status-pill .status-stable} has reached version 1.0 or later.
+
+::: {#packages}
+:::
+
+## Julia {#julia}
+
+::: {.callout-note appearance="simple"}
+Many of us also build composable infectious disease modelling tools in Julia as part of [EpiAware](https://epiaware.org).
+See the [EpiAware packages](https://epiaware.org/packages/) and the [analyses built with them](https://epiaware.org/gallery.html).
+:::
+
+## Add a package {#add}
+
+Built a package that fits here, or extends one of these?
+[Suggest it](https://github.com/epinowcast/epinowcast.github.io/issues/new?template=suggest-package.yml) or open a pull request adding it to [`packages.yml`](https://github.com/epinowcast/epinowcast.github.io/blob/main/packages.yml).
+You are also welcome to [talk it through on the forum](https://community.epinowcast.org/c/project-proposals/) first.

@@ -1,0 +1,42 @@
+name: Suggest a package
+description: Suggest a package for the packages page.
+title: "Add package: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a package.
+        You can also open a pull request adding it to `packages.yml` directly.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: GitHub owner/name.
+      placeholder: epinowcast/epidist
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation site
+  - type: textarea
+    id: description
+    attributes:
+      label: What does it do?
+      description: One or two sentences.
+    validations:
+      required: true
+  - type: input
+    id: builds-on
+    attributes:
+      label: Builds on
+      description: Packages on the page that it extends or depends on, if any.
+  # Keep these options in step with `statuses` in _templates/packages.ejs.
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options: [experimental, maturing, stable]
+    validations:
+      required: true

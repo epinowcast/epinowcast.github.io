@@ -1,0 +1,105 @@
+<%
+// The listing reads both YAML files. Only packages have a category and only
+// research has a type, which is how items are split.
+const categories = ["Nowcasting", "Delays", "Transmission", "Evaluation", "Data", "Infrastructure"];
+const statuses = ["experimental", "maturing", "stable"];
+
+const packages = items.filter((item) => item.category !== undefined);
+const research = items.filter((item) => item.type !== undefined);
+const titles = new Set(packages.map((pkg) => pkg.title));
+
+for (const pkg of packages) {
+  if (!categories.includes(pkg.category)) {
+    throw new Error(`${pkg.title} in packages.yml has category "${pkg.category}"; expected one of: ${categories.join(", ")}`);
+  }
+  if (!statuses.includes(pkg.status)) {
+    throw new Error(`${pkg.title} in packages.yml has status "${pkg.status}"; expected one of: ${statuses.join(", ")}`);
+  }
+  for (const dep of pkg["builds-on"] ?? []) {
+    if (!titles.has(dep)) {
+      throw new Error(`${pkg.title} builds on "${dep}", which is not in packages.yml`);
+    }
+  }
+}
+for (const work of research) {
+  for (const used of work.packages ?? []) {
+    if (!titles.has(used)) {
+      throw new Error(`"${work.title}" in research.yml uses "${used}", which is not in packages.yml`);
+    }
+  }
+}
+
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const usedBy = (pkg) => research.filter((work) => (work.packages ?? []).includes(pkg.title));
+const extendedBy = (pkg) => packages.filter((other) => (other["builds-on"] ?? []).includes(pkg.title));
+const install = (pkg) => {
+  if (pkg.cran) return `install.packages("${pkg.title}")`;
+  if (pkg.universe) {
+    return `install.packages(\n  "${pkg.title}",\n  repos = c("https://${pkg.universe}.r-universe.dev", getOption("repos"))\n)`;
+  }
+  return `pak::pak("${pkg.repo}")`;
+};
+const pkgLink = (title) => `<a href="#pkg-${slug(title)}">${title}</a>`;
+%>
+
+```{=html}
+<div class="filter-wrap" data-filter-noun="package">
+<div class="filter-controls">
+  <input type="search" class="filter-search" placeholder="Search packages" aria-label="Search packages">
+  <div class="filter-buttons" role="group" aria-label="Filter by category" data-filter-key="category">
+    <button type="button" class="filter-btn is-active" data-value="all">All</button>
+<% for (const category of categories.filter((c) => packages.some((pkg) => pkg.category === c))) { %>
+    <button type="button" class="filter-btn" data-value="<%- category %>"><%- category %></button>
+<% } %>
+  </div>
+  <div class="filter-buttons" role="group" aria-label="Filter by status" data-filter-key="status">
+    <button type="button" class="filter-btn is-active" data-value="all">Any status</button>
+<% for (const status of statuses) { %>
+    <button type="button" class="filter-btn" data-value="<%- status %>"><%- status %></button>
+<% } %>
+  </div>
+</div>
+<p class="filter-count" role="status" aria-live="polite"></p>
+
+<div class="showcase-grid">
+<% for (const pkg of packages) {
+     const used = usedBy(pkg);
+     const extended = extendedBy(pkg);
+%>
+  <article class="showcase-card" id="pkg-<%- slug(pkg.title) %>" data-category="<%- pkg.category %>" data-status="<%- pkg.status %>">
+    <header class="showcase-head">
+      <h3 class="showcase-title">
+        <a href="<%- pkg.path ?? `https://github.com/${pkg.repo}` %>"><%- pkg.title %></a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/<%- pkg.repo %>" aria-label="<%- pkg.title %> on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag"><%- pkg.category %></span>
+      <span class="status-pill status-<%- pkg.status %>"><%- pkg.status %></span>
+<% if (pkg.cran) { %>
+      <span class="tag tag-cran">CRAN</span>
+<% } %>
+    </div>
+    <p class="showcase-description"><%- pkg.description %></p>
+<% if (pkg["builds-on"]) { %>
+    <p class="showcase-meta">Builds on <%= pkg["builds-on"].map(pkgLink).join(", ") %>.</p>
+<% } %>
+<% if (extended.length > 0) { %>
+    <p class="showcase-meta">Extended by <%= extended.map((other) => pkgLink(other.title)).join(", ") %>.</p>
+<% } %>
+<% if (used.length > 0) { %>
+    <p class="showcase-meta"><a href="research.html?package=<%- encodeURIComponent(pkg.title) %>">Used in <%- used.length %> research <%- used.length === 1 ? "output" : "outputs" %></a>.</p>
+<% } %>
+<% if (pkg["part-of"]) { %>
+    <p class="showcase-meta">Developed by <a href="<%- pkg["part-of"].url %>"><%- pkg["part-of"].name %></a>.</p>
+<% } %>
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code><%- install(pkg) %></code></pre>
+    </details>
+  </article>
+<% } %>
+</div>
+<p class="filter-empty" hidden>No packages match those filters.</p>
+</div>
+```

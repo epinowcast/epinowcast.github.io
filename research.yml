@@ -1,0 +1,65 @@
+# Research shown on research.qmd: papers, preprints, guides and analyses
+# that use the packages or come out of the community.
+#
+# title:       title of the work
+# path:        where to read it (a DOI link where there is one)
+# authors:     short author list, e.g. "Park, Akhmetzhanov, ... Abbott"
+# year:        year of the version linked
+# type:        paper, preprint, guide or analysis
+# venue:       journal or preprint server, if any
+# description: one or two sentences on what it shows
+# packages:    titles from packages.yml that the work uses or introduces.
+#              The site fails to render if a title is not in packages.yml.
+# code:        link to the code, if public
+# post:        path to a blog post on this site about it, if any
+
+- title: Baseline nowcasting methods for handling delays in epidemiological data
+  path: https://doi.org/10.12688/wellcomeopenres.25027.2
+  authors: Johnson, Tang, Tyszka, ... Bracher, Abbott
+  year: 2026
+  type: paper
+  venue: Wellcome Open Research
+  description: Introduces baselinenowcast and compares specifications of it against the baseline used in the German COVID-19 Nowcast Hub.
+  packages: [baselinenowcast, scoringutils]
+  code: https://github.com/epinowcast/baselinenowcast-paper
+  post: posts/2025-08-17-baselinenowcast/index.qmd
+
+- title: Best practices for estimating and reporting epidemiological delay distributions of infectious diseases
+  path: https://doi.org/10.1371/journal.pcbi.1012520
+  authors: Charniga, Park, Akhmetzhanov, ... Abbott
+  year: 2024
+  type: paper
+  venue: PLOS Computational Biology
+  description: Community guidance on the biases that affect delay estimates and how to report delay distributions.
+  packages: []
+  post: posts/2024-05-17-best-practices-delays/index.qmd
+
+- title: Estimating epidemiological delay distributions for infectious diseases
+  path: https://doi.org/10.1101/2024.01.12.24301247
+  authors: Park, Akhmetzhanov, Charniga, ... Abbott
+  year: 2024
+  type: preprint
+  venue: medRxiv
+  description: Compares methods for estimating delays under censoring and truncation. The work behind epidist and primarycensored.
+  packages: [epidist, primarycensored]
+  code: https://github.com/parksw3/epidist-paper
+  post: posts/2024-01-29-estimating-epidemiological-delays/index.qmd
+
+- title: Collaborative nowcasting of COVID-19 hospitalization incidences in Germany
+  path: https://doi.org/10.1371/journal.pcbi.1011394
+  authors: Wolffram, Abbott, an der Heiden, ... Bracher
+  year: 2023
+  type: paper
+  venue: PLOS Computational Biology
+  description: A preregistered real-time comparison and ensemble of eight nowcasting approaches for German COVID-19 hospitalisations.
+  packages: []
+  post: posts/2023-05-08-collab-nowcasting-covid19-germany/index.qmd
+
+- title: A guide to accounting for reporting delays in public health surveillance data
+  path: https://www.epinowcast.org/GuideToSTLTReportingDelays/
+  authors: epinowcast community
+  year: 2026
+  type: guide
+  description: Guidance for state, local and territorial public health teams on accounting for reporting delays in surveillance data.
+  packages: [baselinenowcast, epinowcast, EpiNow2]
+  code: https://github.com/epinowcast/GuideToSTLTReportingDelays

@@ -35,6 +35,10 @@ As a research community, we are interested in improving the underlying basis of 
 
 Our tools and methods are designed to be flexible. We don't know what the best models are for different types of question. If you have an evaluation of our methods or a case study implementing them we would be keen to see them and this will likely help others as well as informing future developments. Share these with our community [here](https://community.epinowcast.org/c/projects/) and [here](https://community.epinowcast.org/c/publicity/).
 
+We also list research that uses our tools on the [research page](research.qmd).
+To add yours, [open an issue](https://github.com/epinowcast/epinowcast.github.io/issues/new?template=add-research.yml) or a pull request editing `research.yml`.
+Packages that build on ours can be added to the [packages page](packages.qmd) in the same way, by editing `packages.yml`.
+
 ## Contribute alternatives
 
 The landscape of real-time infectious disease modelling is wide and we don't have all the answers. If you come across a method or tool that answers similar questions to those we target, you think will interest our community, or that is just in scope and you'd like to discuss please share it [here](https://community.epinowcast.org/c/other-resources). If we get sufficient interest we are also keen on building a resource section to point communnity members to alternatives and other other resources they may find useful. If interested in taking this forward post [here](https://community.epinowcast.org/c/project-proposals/) with ideas.

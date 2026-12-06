@@ -1,0 +1,123 @@
+# Packages shown on packages.qmd. One entry per package.
+#
+# title:       package name, as it is installed
+# path:        documentation site; the name links here
+# repo:        GitHub owner/name
+# description: one or two sentences on what it does
+# category:    one of the categories in _templates/packages.ejs
+# status:      experimental (no CRAN or GitHub release), maturing
+#              (released, below 1.0)
+#              or stable (1.0 or later)
+# cran:        true when the package installs from CRAN
+# universe:    R-universe it installs from when not on CRAN, e.g.
+#              epinowcast. Without either, install is from GitHub.
+# builds-on:   other packages in this file it extends or depends on
+# part-of:     name and url of the project a package is developed in,
+#              when that is not epinowcast. The entry links out to it.
+#
+# research.yml refers to packages by title, so keep titles stable.
+
+- title: epinowcast
+  path: https://package.epinowcast.org/
+  repo: epinowcast/epinowcast
+  description: Flexible Bayesian nowcasting of counts subject to reporting delays, with joint estimation of the reproduction number, delays, missing data and ascertainment.
+  category: Nowcasting
+  status: maturing
+  cran: false
+  universe: epinowcast
+
+- title: baselinenowcast
+  path: https://baselinenowcast.epinowcast.org/
+  repo: epinowcast/baselinenowcast
+  description: Fast, transparent baseline nowcasts from reporting triangles, to use on their own or as a benchmark for more complex models.
+  category: Nowcasting
+  status: maturing
+  cran: true
+
+- title: primarycensored
+  path: https://primarycensored.epinowcast.org/
+  repo: epinowcast/primarycensored
+  description: Delay distributions that account for primary event censoring, secondary event censoring and right truncation, with Stan code for use in other models.
+  category: Delays
+  status: stable
+  cran: true
+
+- title: epidist
+  path: https://epidist.epinowcast.org/
+  repo: epinowcast/epidist
+  description: Estimate epidemiological delay distributions from line lists with brms, accounting for censoring and truncation.
+  category: Delays
+  status: stable
+  cran: true
+  builds-on: [primarycensored]
+
+- title: cfrnow
+  path: https://epiforecasts.io/cfrnow/
+  repo: epiforecasts/cfrnow
+  description: Real-time case fatality ratio from a line list using a Bayesian mixture-cure survival model, fitted as an epidist model type.
+  category: Delays
+  status: maturing
+  cran: false
+  universe: epiforecasts
+  builds-on: [epidist, primarycensored]
+  part-of:
+    name: epiforecasts
+    url: https://epiforecasts.io
+
+- title: chronodist
+  path: https://samabbott.co.uk/chronodist/
+  repo: seabbs/chronodist
+  description: Line list date correction and delay estimation, porting the Chronofix approach to brms through epidist, with spatio-temporal and real-time bias adjustment.
+  category: Delays
+  status: experimental
+  cran: false
+  builds-on: [epidist, primarycensored]
+  part-of:
+    name: Sam Abbott
+    url: https://samabbott.co.uk
+
+- title: EpiNow2
+  path: https://epiforecasts.io/EpiNow2/
+  repo: epiforecasts/EpiNow2
+  description: Estimate the reproduction number, growth rate and nowcasts from delayed and right-truncated case counts, and forecast them forward.
+  category: Transmission
+  status: stable
+  cran: true
+  part-of:
+    name: epiforecasts
+    url: https://epiforecasts.io
+
+- title: scoringutils
+  path: https://epiforecasts.io/scoringutils/
+  repo: epiforecasts/scoringutils
+  description: Score and compare probabilistic forecasts and nowcasts in a range of formats.
+  category: Evaluation
+  status: stable
+  cran: true
+  part-of:
+    name: epiforecasts
+    url: https://epiforecasts.io
+
+- title: nowcastdatasets
+  path: https://www.epinowcast.org/nowcastdatasets/
+  repo: epinowcast/nowcastdatasets
+  description: A collection of datasets for developing and evaluating nowcasting methods.
+  category: Data
+  status: experimental
+  cran: false
+
+- title: coerceDT
+  repo: epinowcast/coerceDT
+  description: Ingest and check user-provided input as standardised data.tables.
+  category: Infrastructure
+  status: experimental
+  cran: false
+
+- title: hashprng
+  path: https://hashprng.epinowcast.org/dev/
+  repo: epinowcast/hashprng
+  description: Hash-based pseudo-random number generation, so matched simulations draw the same numbers for the same events.
+  category: Infrastructure
+  status: maturing
+  cran: false
+  universe: epinowcast
