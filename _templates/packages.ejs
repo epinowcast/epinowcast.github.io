@@ -32,9 +32,13 @@ for (const work of research) {
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const usedBy = (pkg) => research.filter((work) => (work.packages ?? []).includes(pkg.title));
 const extendedBy = (pkg) => packages.filter((other) => (other["builds-on"] ?? []).includes(pkg.title));
-const install = (pkg) => pkg.cran ?
-  `install.packages("${pkg.title}")` :
-  `install.packages("${pkg.title}", repos = c("https://epinowcast.r-universe.dev", getOption("repos")))`;
+const install = (pkg) => {
+  if (pkg.cran) return `install.packages("${pkg.title}")`;
+  if (pkg.universe) {
+    return `install.packages(\n  "${pkg.title}",\n  repos = c("https://${pkg.universe}.r-universe.dev", getOption("repos"))\n)`;
+  }
+  return `pak::pak("${pkg.repo}")`;
+};
 const pkgLink = (title) => `<a href="#pkg-${slug(title)}">${title}</a>`;
 %>
 

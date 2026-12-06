@@ -7,6 +7,8 @@
 # category:    one of the categories in _templates/packages.ejs
 # status:      experimental, maturing or stable (see packages.qmd)
 # cran:        true when the package installs from CRAN
+# universe:    R-universe it installs from when not on CRAN, e.g.
+#              epinowcast. Without either, install is from GitHub.
 # builds-on:   other packages in this file it extends or depends on
 # part-of:     name and url of the project a package is developed in,
 #              when that is not epinowcast. The entry links out to it.
@@ -20,6 +22,7 @@
   category: Nowcasting
   status: maturing
   cran: false
+  universe: epinowcast
 
 - title: baselinenowcast
   path: https://baselinenowcast.epinowcast.org/
@@ -53,6 +56,7 @@
   category: Delays
   status: experimental
   cran: false
+  universe: epiforecasts
   builds-on: [epidist, primarycensored]
   part-of:
     name: epiforecasts
@@ -114,3 +118,4 @@
   category: Infrastructure
   status: experimental
   cran: false
+  universe: epinowcast

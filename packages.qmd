@@ -16,7 +16,7 @@ include-after-body: _includes/filter.html
 
 Each package does one job, and many build on each other.
 Package names link to their documentation and the icon beside each links to its source.
-Packages not on CRAN install from our [R-universe](https://epinowcast.r-universe.dev/packages).
+Each card shows how to install the package, from CRAN where it is there and otherwise from an R-universe or GitHub.
 
 Status says where a package is in its development, not how good it is.
 [experimental]{.status-pill .status-experimental} works but the interface may change.
