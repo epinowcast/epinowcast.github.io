@@ -71,7 +71,6 @@
   category: Delays
   status: experimental
   cran: false
-  universe: epinowcast
   builds-on: [epidist, primarycensored]
 
 - title: EpiNow2
