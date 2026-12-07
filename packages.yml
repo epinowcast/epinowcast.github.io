@@ -65,16 +65,14 @@
     url: https://epiforecasts.io
 
 - title: chronodist
-  path: https://samabbott.co.uk/chronodist/
-  repo: seabbs/chronodist
-  description: Line list date correction and delay estimation, porting the Chronofix approach to brms through epidist, with spatio-temporal and real-time bias adjustment.
+  path: https://chronodist.epinowcast.org/
+  repo: epinowcast/chronodist
+  description: Estimate the delays between events in a line list with wrong, missing and not yet recorded dates, fitted as an epidist model type.
   category: Delays
   status: experimental
   cran: false
+  universe: epinowcast
   builds-on: [epidist, primarycensored]
-  part-of:
-    name: Sam Abbott
-    url: https://samabbott.co.uk
 
 - title: EpiNow2
   path: https://epiforecasts.io/EpiNow2/
