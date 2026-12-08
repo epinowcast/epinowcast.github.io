@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="R packages for real-time analysis of infectious disease data, developed in and alongside the epinowcast community.">
+
+<title>Packages – Epinowcast</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/favicon-32x32.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b348d5b559a602027a1f18095d1d555f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ea5cf2a5e90c3ae677599e21642e315d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-packages .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-repo','listing-description','listing-category','listing-status','listing-cran','listing-universe','listing-builds-on','listing-part-of','listing-authors','listing-year','listing-type','listing-venue','listing-packages','listing-code','listing-post',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-repo","listing-description","listing-category","listing-status","listing-cran","listing-universe","listing-builds-on","listing-part-of","listing-authors","listing-year","listing-type","listing-venue","listing-packages","listing-code","listing-post"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-packages'] = new List('listing-packages', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Packages – Epinowcast">
+<meta property="og:description" content="R packages for real-time analysis of infectious disease data, developed in and alongside the epinowcast community.">
+<meta property="og:image" content="https://epinowcast.org/images/logo.png">
+<meta property="og:site_name" content="Epinowcast">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="518">
+<meta name="twitter:title" content="Packages – Epinowcast">
+<meta name="twitter:description" content="R packages for real-time analysis of infectious disease data, developed in and alongside the epinowcast community.">
+<meta name="twitter:image" content="https://epinowcast.org/images/logo.png">
+<meta name="twitter:creator" content="@seabbs">
+<meta name="twitter:site" content="@epinowcast">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Epinowcast</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-software" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Software</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-software">    
+        <li>
+    <a class="dropdown-item" href="./packages.html">
+ <span class="dropdown-text">Packages</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research.html">
+ <span class="dropdown-text">Research</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://epinowcast.r-universe.dev/packages">
+ <span class="dropdown-text">Our R universe</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://package.epinowcast.org">
+ <span class="dropdown-text">{epinowcast}</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://epiaware.org">
+ <span class="dropdown-text">EpiAware (Julia)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-community" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Community</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-community">    
+        <li>
+    <a class="dropdown-item" href="./seminars.html">
+ <span class="dropdown-text">Seminars</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://community.epinowcast.org">
+ <span class="dropdown-text">Forum</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./help.html"> 
+<span class="menu-text">Help</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contribute.html"> 
+<span class="menu-text">Contribute</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./funding.html"> 
+<span class="menu-text">Funding</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/epinowcast/epinowcast.github.io"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./blog.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Packages</h1>
+</div>
+
+<div>
+  <div class="description">
+    R packages for real-time analysis of infectious disease data, developed in and alongside the epinowcast community.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Each package does one job, and many build on each other. Package names link to their documentation and the icon beside each links to its source. Each card shows how to install the package, from CRAN where it is there and otherwise from an R-universe or GitHub.</p>
+<p>Status says where a package is in its development, not how good it is. <span class="status-pill status-experimental">experimental</span> works but has no release on CRAN or GitHub yet, so the interface may change. <span class="status-pill status-maturing">maturing</span> has a release below version 1.0 and the interface is settling. <span class="status-pill status-stable">stable</span> has reached version 1.0 or later.</p>
+<div id="listing-packages" class="quarto-listing quarto-listing-container-custom">
+<div class="filter-wrap" data-filter-noun="package">
+<div class="filter-controls">
+  <input type="search" class="filter-search" placeholder="Search packages" aria-label="Search packages">
+  <div class="filter-buttons" role="group" aria-label="Filter by category" data-filter-key="category">
+    <button type="button" class="filter-btn is-active" data-value="all">All</button>
+
+    <button type="button" class="filter-btn" data-value="Nowcasting">Nowcasting</button>
+
+    <button type="button" class="filter-btn" data-value="Delays">Delays</button>
+
+    <button type="button" class="filter-btn" data-value="Transmission">Transmission</button>
+
+    <button type="button" class="filter-btn" data-value="Evaluation">Evaluation</button>
+
+    <button type="button" class="filter-btn" data-value="Data">Data</button>
+
+    <button type="button" class="filter-btn" data-value="Infrastructure">Infrastructure</button>
+
+  </div>
+  <div class="filter-buttons" role="group" aria-label="Filter by status" data-filter-key="status">
+    <button type="button" class="filter-btn is-active" data-value="all">Any status</button>
+
+    <button type="button" class="filter-btn" data-value="experimental">experimental</button>
+
+    <button type="button" class="filter-btn" data-value="maturing">maturing</button>
+
+    <button type="button" class="filter-btn" data-value="stable">stable</button>
+
+  </div>
+</div>
+<p class="filter-count" role="status" aria-live="polite"></p>
+
+<div class="showcase-grid">
+
+  <article class="showcase-card" id="pkg-epinowcast" data-category="Nowcasting" data-status="maturing">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://package.epinowcast.org/">epinowcast</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/epinowcast" aria-label="epinowcast on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Nowcasting</span>
+      <span class="status-pill status-maturing">maturing</span>
+
+    </div>
+    <p class="showcase-description">Flexible Bayesian nowcasting of counts subject to reporting delays, with joint estimation of the reproduction number, delays, missing data and ascertainment.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=epinowcast">Used in 1 research output</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages(
+  "epinowcast",
+  repos = c("https://epinowcast.r-universe.dev", getOption("repos"))
+)</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-baselinenowcast" data-category="Nowcasting" data-status="maturing">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://baselinenowcast.epinowcast.org/">baselinenowcast</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/baselinenowcast" aria-label="baselinenowcast on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Nowcasting</span>
+      <span class="status-pill status-maturing">maturing</span>
+
+      <span class="tag tag-cran">CRAN</span>
+
+    </div>
+    <p class="showcase-description">Fast, transparent baseline nowcasts from reporting triangles, to use on their own or as a benchmark for more complex models.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=baselinenowcast">Used in 2 research outputs</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages("baselinenowcast")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-primarycensored" data-category="Delays" data-status="stable">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://primarycensored.epinowcast.org/">primarycensored</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/primarycensored" aria-label="primarycensored on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Delays</span>
+      <span class="status-pill status-stable">stable</span>
+
+      <span class="tag tag-cran">CRAN</span>
+
+    </div>
+    <p class="showcase-description">Delay distributions that account for primary event censoring, secondary event censoring and right truncation, with Stan code for use in other models.</p>
+
+    <p class="showcase-meta">Extended by <a href="#pkg-epidist">epidist</a>, <a href="#pkg-cfrnow">cfrnow</a>, <a href="#pkg-epidisttree">epidisttree</a>.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=primarycensored">Used in 1 research output</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages("primarycensored")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-epidist" data-category="Delays" data-status="stable">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://epidist.epinowcast.org/">epidist</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/epidist" aria-label="epidist on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Delays</span>
+      <span class="status-pill status-stable">stable</span>
+
+      <span class="tag tag-cran">CRAN</span>
+
+    </div>
+    <p class="showcase-description">Estimate epidemiological delay distributions from line lists with brms, accounting for censoring and truncation.</p>
+
+    <p class="showcase-meta">Builds on <a href="#pkg-primarycensored">primarycensored</a>.</p>
+
+    <p class="showcase-meta">Extended by <a href="#pkg-cfrnow">cfrnow</a>, <a href="#pkg-epidisttree">epidisttree</a>.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=epidist">Used in 1 research output</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages("epidist")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-cfrnow" data-category="Delays" data-status="maturing">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://epiforecasts.io/cfrnow/">cfrnow</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epiforecasts/cfrnow" aria-label="cfrnow on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Delays</span>
+      <span class="status-pill status-maturing">maturing</span>
+
+    </div>
+    <p class="showcase-description">Real-time case fatality ratio from a line list using a Bayesian mixture-cure survival model, fitted as an epidist model type.</p>
+
+    <p class="showcase-meta">Builds on <a href="#pkg-epidist">epidist</a>, <a href="#pkg-primarycensored">primarycensored</a>.</p>
+
+    <p class="showcase-meta">Developed by <a href="https://epiforecasts.io">epiforecasts</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages(
+  "cfrnow",
+  repos = c("https://epiforecasts.r-universe.dev", getOption("repos"))
+)</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-epidisttree" data-category="Delays" data-status="experimental">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://epidisttree.epinowcast.org/">epidisttree</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/epidisttree" aria-label="epidisttree on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Delays</span>
+      <span class="status-pill status-experimental">experimental</span>
+
+    </div>
+    <p class="showcase-description">Estimate the delays between events in a line list with wrong, missing and not yet recorded dates, fitted as an epidist model type.</p>
+
+    <p class="showcase-meta">Builds on <a href="#pkg-epidist">epidist</a>, <a href="#pkg-primarycensored">primarycensored</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>pak::pak("epinowcast/epidisttree")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-epinow2" data-category="Transmission" data-status="stable">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://epiforecasts.io/EpiNow2/">EpiNow2</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epiforecasts/EpiNow2" aria-label="EpiNow2 on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Transmission</span>
+      <span class="status-pill status-stable">stable</span>
+
+      <span class="tag tag-cran">CRAN</span>
+
+    </div>
+    <p class="showcase-description">Estimate the reproduction number, growth rate and nowcasts from delayed and right-truncated case counts, and forecast them forward.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=EpiNow2">Used in 1 research output</a>.</p>
+
+    <p class="showcase-meta">Developed by <a href="https://epiforecasts.io">epiforecasts</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages("EpiNow2")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-scoringutils" data-category="Evaluation" data-status="stable">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://epiforecasts.io/scoringutils/">scoringutils</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epiforecasts/scoringutils" aria-label="scoringutils on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Evaluation</span>
+      <span class="status-pill status-stable">stable</span>
+
+      <span class="tag tag-cran">CRAN</span>
+
+    </div>
+    <p class="showcase-description">Score and compare probabilistic forecasts and nowcasts in a range of formats.</p>
+
+    <p class="showcase-meta"><a href="research.html?package=scoringutils">Used in 1 research output</a>.</p>
+
+    <p class="showcase-meta">Developed by <a href="https://epiforecasts.io">epiforecasts</a>.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages("scoringutils")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-nowcastdatasets" data-category="Data" data-status="experimental">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://www.epinowcast.org/nowcastdatasets/">nowcastdatasets</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/nowcastdatasets" aria-label="nowcastdatasets on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Data</span>
+      <span class="status-pill status-experimental">experimental</span>
+
+    </div>
+    <p class="showcase-description">A collection of datasets for developing and evaluating nowcasting methods.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>pak::pak("epinowcast/nowcastdatasets")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-coercedt" data-category="Infrastructure" data-status="experimental">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://github.com/epinowcast/coerceDT">coerceDT</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/coerceDT" aria-label="coerceDT on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Infrastructure</span>
+      <span class="status-pill status-experimental">experimental</span>
+
+    </div>
+    <p class="showcase-description">Ingest and check user-provided input as standardised data.tables.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>pak::pak("epinowcast/coerceDT")</code></pre>
+    </details>
+  </article>
+
+  <article class="showcase-card" id="pkg-hashprng" data-category="Infrastructure" data-status="maturing">
+    <header class="showcase-head">
+      <h3 class="showcase-title anchored">
+        <a href="https://hashprng.epinowcast.org/dev/">hashprng</a>
+      </h3>
+      <a class="showcase-gh" href="https://github.com/epinowcast/hashprng" aria-label="hashprng on GitHub"><i class="bi bi-github"></i></a>
+    </header>
+    <div class="showcase-tags">
+      <span class="tag">Infrastructure</span>
+      <span class="status-pill status-maturing">maturing</span>
+
+    </div>
+    <p class="showcase-description">Hash-based pseudo-random number generation, so matched simulations draw the same numbers for the same events.</p>
+
+    <details class="showcase-install">
+      <summary>Install</summary>
+      <pre><code>install.packages(
+  "hashprng",
+  repos = c("https://epinowcast.r-universe.dev", getOption("repos"))
+)</code></pre>
+    </details>
+  </article>
+
+</div>
+<p class="filter-empty" hidden="">No packages match those filters.</p>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<section id="julia" class="level2">
+<h2 class="anchored" data-anchor-id="julia">Julia</h2>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Many of us also build composable infectious disease modelling tools in Julia as part of <a href="https://epiaware.org">EpiAware</a>. See the <a href="https://epiaware.org/packages/">EpiAware packages</a> and the <a href="https://epiaware.org/gallery.html">analyses built with them</a>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="add" class="level2">
+<h2 class="anchored" data-anchor-id="add">Add a package</h2>
+<p>Built a package that fits here, or extends one of these? <a href="https://github.com/epinowcast/epinowcast.github.io/issues/new?template=suggest-package.yml">Suggest it</a> or open a pull request adding it to <a href="https://github.com/epinowcast/epinowcast.github.io/blob/main/packages.yml"><code>packages.yml</code></a>. You are also welcome to <a href="https://community.epinowcast.org/c/project-proposals/">talk it through on the forum</a> first.</p>
+
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Search and button filters for the showcase listings.
+// Each .filter-buttons group names the card data attribute it filters on
+// in data-filter-key. A card matches a group if the attribute, split on
+// spaces, contains the selected value. data-filter-param names a URL query
+// parameter that preselects a button, e.g. research.html?package=epidist.
+document.querySelectorAll(".filter-wrap").forEach((wrap) => {
+  const search = wrap.querySelector(".filter-search");
+  const groups = [...wrap.querySelectorAll(".filter-buttons")];
+  const cards = [...wrap.querySelectorAll(".showcase-card")];
+  const count = wrap.querySelector(".filter-count");
+  const empty = wrap.querySelector(".filter-empty");
+  const noun = wrap.dataset.filterNoun || "item";
+  const selected = new Map(groups.map((group) => [group, "all"]));
+
+  const apply = () => {
+    const query = search ? search.value.trim().toLowerCase() : "";
+    let shown = 0;
+    for (const card of cards) {
+      const inGroups = groups.every((group) => {
+        const value = selected.get(group);
+        if (value === "all") return true;
+        const attr = card.dataset[group.dataset.filterKey] || "";
+        return attr === value || attr.split(" ").includes(value);
+      });
+      const matches = query === "" || card.textContent.toLowerCase().includes(query);
+      card.hidden = !(inGroups && matches);
+      if (!card.hidden) shown++;
+    }
+    if (count) count.textContent = `${shown} ${noun}${shown === 1 ? "" : "s"}`;
+    if (empty) empty.hidden = shown !== 0;
+  };
+
+  const choose = (group, button) => {
+    group.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
+    button.classList.add("is-active");
+    selected.set(group, button.dataset.value);
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  for (const group of groups) {
+    const buttons = [...group.querySelectorAll(".filter-btn")];
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      choose(group, button);
+      apply();
+    }));
+    const param = group.dataset.filterParam;
+    if (param && params.has(param)) {
+      const match = buttons.find((b) => b.dataset.value === params.get(param));
+      if (match) choose(group, match);
+    }
+  }
+  if (search) search.addEventListener("input", apply);
+  apply();
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/epinowcast\.org");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+            // default icon
+            link.classList.add("external");
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
