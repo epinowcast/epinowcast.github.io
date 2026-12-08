@@ -64,9 +64,9 @@
     name: epiforecasts
     url: https://epiforecasts.io
 
-- title: chronodist
-  path: https://chronodist.epinowcast.org/
-  repo: epinowcast/chronodist
+- title: epidisttree
+  path: https://epidisttree.epinowcast.org/
+  repo: epinowcast/epidisttree
   description: Estimate the delays between events in a line list with wrong, missing and not yet recorded dates, fitted as an epidist model type.
   category: Delays
   status: experimental
